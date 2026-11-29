@@ -11,7 +11,7 @@ def get_db_connection():
 def get_all_records():
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute('SELECT id, type, amount, category, note, created_at FROM expense')
+    cursor.execute('SELECT id, type, amount, category, note, date FROM expense')
     records = cursor.fetchall()
 
     cursor.close()
