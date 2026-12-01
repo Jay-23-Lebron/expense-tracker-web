@@ -36,6 +36,7 @@
                 <th>Category</th>
                 <th>Note</th>
                 <th>Date</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -47,6 +48,7 @@
                 <td>{{ record['category'] }}</td>
                 <td>{{ record['note'] }}</td>
                 <td>{{ record['date'] }}</td>
+                <td><a href="/delete/{{ record['id'] }}" onclick="return confirm('Delete this record?')">Delete</a></td>
             </tr>
             {% endfor %}
         </tbody>

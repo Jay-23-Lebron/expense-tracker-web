@@ -137,3 +137,29 @@ def get_total_by_type(record_type, start_date=None, end_date=None):
     conn.close()
 
     return total
+
+
+def delete_record_by_id(record_id):
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        delete_sql = "DELETE FROM expense WHERE id = ?"
+        cursor.execute(delete_sql, (record_id,))
+        
+        conn.commit()
+        return True
+
+    except Exception as e:
+        if conn:
+            conn.rollback()
+        raise e
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()

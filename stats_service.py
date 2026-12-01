@@ -64,3 +64,16 @@ def get_filtered_records(category, start_date, end_date):
 
     from database.expense_db import filter_records
     return filter_records(category, start_date, end_date)
+
+
+def delete_record_with_validate(record_id):
+    try:
+        id_num = int(record_id)
+    except ValueError:
+        raise ValueError("Invalid record ID format")
+
+    if id_num <= 0:
+        raise ValueError("Record ID must be greater than 0")
+
+    from database.expense_db import delete_record_by_id
+    delete_record_by_id(id_num)

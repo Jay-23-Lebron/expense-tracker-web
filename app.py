@@ -60,6 +60,20 @@ def add_record_submit():
 
     return redirect('/')
 
+
+@app.route('/delete/<record_id>')
+def delete_record(record_id):
+    try:
+        stats_service.delete_record_with_validate(record_id)
+    
+    except ValueError as e:
+        return f'Error: {str(e)}'
+
+    except Exception as e:
+        return f'Error: Failed to delete record. {str(e)}'
+
+    return redirect('/')
+
 @app.route('/filter')
 def filter_records():
     category = request.args.get('category')
