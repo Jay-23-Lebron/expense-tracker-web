@@ -163,3 +163,57 @@ def delete_record_by_id(record_id):
             cursor.close()
         if conn:
             conn.close()
+
+
+def get_record_by_id(record_id):
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        query_sql = "SELECT id, type, amount, category, note, date FROM expense WHERE id = ?"
+        cursor.execute(query_sql, (record_id,))
+
+        record = cursor.fetchone()
+        return record
+
+    except Exception as e:
+        raise e
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+
+def update_record_by_id(record_id, record_type, amount, category, record_date, note):
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        update_sql = """
+            UPDATE expense
+            SET type = ?, amount = ?, category = ?, date = ?, note = ?
+            WHERE id = ?
+        """
+        cursor.execute(update_sql, (record_type, amount, category, record_date, note, record_id))
+        conn.commit()
+
+        return True
+
+    except Exception as e:
+        if conn:
+            conn.rollback()
+        raise e
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()

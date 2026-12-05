@@ -77,3 +77,21 @@ def delete_record_with_validate(record_id):
 
     from database.expense_db import delete_record_by_id
     delete_record_by_id(id_num)
+
+
+def update_record_with_validate(record_id, record_type, amount, category, record_date, note):
+    try:
+        id_num = int(record_id)
+    except ValueError:
+        raise ValueError("Invalid record ID format")
+
+    if id_num <= 0:
+        raise ValueError("Record ID must be greater than 0")
+
+    try:
+        amount_num = float(amount)
+    except ValueError:
+        raise ValueError("Amount must be greater than 0")
+
+    from database.expense_db import update_record_by_id
+    update_record_by_id(id_num, record_type, amount_num, category, record_date, note)

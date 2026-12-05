@@ -74,6 +74,44 @@ def delete_record(record_id):
 
     return redirect('/')
 
+
+@app.route('/edit/<record_id>')
+def edit_record_page(record_id):
+    try:
+        from database.expense_db import get_record_by_id
+        record = get_record_by_id(int(record_id))
+
+    except ValueError as e:
+        return f'Error: {str(e)}'
+
+    except Exception as e:
+        return f'Error: Failed to load record. {str(e)}'
+
+    if not record:
+        return 'Error: Record not found'
+
+    return render_template('edit-form.html', record=record)
+
+
+@app.route('/edit/<record_id>', methods=['POST'])
+def update_record(record_id):
+    record_type = request.form.get('type')
+    amount = request.form.get('amount')
+    category = request.form.get('category')
+    record_date = request.form.get('date')
+    note = request.form.get('note')
+
+    try:
+        stats_service.update_record_with_validate(record_id, record_type, amount, category, record_date, note)
+
+    except ValueError as e:
+        return f'Error: {str(e)}'
+
+    except Exception as e:
+        return f'Error: Failed to update record. {str(e)}'
+
+    return redirect('/')
+
 @app.route('/filter')
 def filter_records():
     category = request.args.get('category')
