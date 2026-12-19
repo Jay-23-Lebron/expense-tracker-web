@@ -114,6 +114,9 @@ def update_record(record_id):
 
 @app.route('/filter')
 def filter_records():
+    if 'username' not in session:
+        return redirect('/login')
+
     category = request.args.get('category')
     start_date = request.args.get('start_date')
     end_date = request.args.get('end_date')
